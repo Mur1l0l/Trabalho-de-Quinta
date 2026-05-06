@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundSantuary - Sua Plataforma de Música</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="imagens/icon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="imagens/icon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="imagens/icon/favicon-16x16.png">
+    <link rel="manifest" href="imagens/icon/site.webmanifest">
+    <link rel="shortcut icon" href="imagens/icon/favicon.ico">
+</head>
+<body>
+    <!-- Tela de Login -->
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <div class="logo"><img src="imagens/icon/android-chrome-192x192.png" alt="SoundSantuary" class="logo-img"></div>
+            <h1>Bem-vindo ao SoundSantuary</h1>
+            <form id="login-form">
+                <input type="text" id="username" placeholder="Nome de usuário" required>
+                <input type="password" id="password" placeholder="Senha" required>
+                <button type="submit" class="btn-primary">Entrar</button>
+            </form>
+            <p class="signup-link">Não tem conta? <button id="open-auth-window" class="link-button">Criar conta</button></p>
+        </div>
+    </div>
+
+    <!-- Janela de login/cadastro separada -->
+    <div id="auth-modal" class="auth-modal hidden">
+      <div class="auth-modal-box">
+        <div class="auth-header">
+          <h3 id="auth-title">Entrar</h3>
+          <button id="close-auth-window" class="close-modal">×</button>
+        </div>
+        <div id="auth-login-panel">
+          <form id="auth-login-form">
+            <input type="text" id="auth-username" placeholder="Nome de usuário" required>
+            <input type="password" id="auth-password" placeholder="Senha" required>
+            <button type="submit" class="btn-primary">Entrar</button>
+          </form>
+          <p class="signup-link">Ainda não tem conta? <button id="open-register-panel" class="link-button">Criar conta</button></p>
+        </div>
+        <div id="auth-register-panel" class="hidden">
+          <form id="register-form">
+            <input type="text" id="register-username" placeholder="Nome de usuário" required>
+            <input type="email" id="register-email" placeholder="Email" required>
+            <input type="password" id="register-password" placeholder="Senha" required>
+            <button type="submit" class="btn-primary">Criar Conta</button>
+          </form>
+          <p class="signup-link">Já tem conta? <button id="open-login-panel" class="link-button">Entrar</button></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tela de Hub/Explore -->
+    <div id="hub-screen" class="screen">
+        <header class="header">
+            <div class="header-content">
+                <h1>SoundSantuary</h1>
+                <nav class="nav-buttons">
+                    <button class="nav-btn" id="hub-btn">Hub</button>
+                    <button class="nav-btn" id="profile-btn">Perfil</button>
+                    <button class="nav-btn logout" id="logout-btn">Sair</button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="hub-content">
+            <div class="welcome-section">
+                <h2>Olá, <span id="username-display"></span>!</h2>
+                <p>Descubra novas músicas e mergulhe no som</p>
+            </div>
+
+            <div class="options-grid">
+                <div class="option-card" id="new-music-btn">
+                    <div class="icon">🆕</div>
+                    <h3>Músicas Novas</h3>
+                    <p>Descubra os últimos lançamentos</p>
+                </div>
+
+                <div class="option-card" id="history-btn">
+                    <div class="icon">⏱️</div>
+                    <h3>Histórico</h3>
+                    <p>Reveja as músicas que você ouviu</p>
+                </div>
+
+                <div class="option-card" id="recommendations-btn">
+                    <div class="icon">❤️</div>
+                    <h3>Recomendadas</h3>
+                    <p>Baseado no seu gosto musical</p>
+                </div>
+            </div>
+
+            <!-- Seção de Músicas Novas -->
+            <div id="new-music-section" class="music-section hidden">
+                <h2>🆕 Músicas Novas</h2>
+                <div class="music-list">
+                    <div class="music-card">
+                        <div class="music-cover">🎵</div>
+                        <h4>Starlight</h4>
+                        <p>Artist Name</p>
+                    </div>
+                    <div class="music-card">
+                        <div class="music-cover">🎵</div>
+                        <h4>Electric Dreams</h4>
+                        <p>Music Producer</p>
+                    </div>
+                    <div class="music-card">
+                        <div class="music-cover">🎵</div>
+                        <h4>Midnight Vibes</h4>
+                        <p>Sound Creator</p>
+                    </div>
+                    <div class="music-card">
+                        <div class="music-cover">🎵</div>
+                        <h4>Golden Hour</h4>
+                        <p>DJ Master</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção de Histórico -->
+            <div id="history-section" class="music-section hidden">
+                <h2>⏱️ Seu Histórico</h2>
+                <div class="music-list">
+                    <div class="music-card">
+                        <div class="music-cover">🎵</div>
+                        <h4>Summer Nights</h4>
+                        <p>Beach Vibes</p>
+                    </div>
+                    <div class="music-card">
+                        <div class="music-cover">🎵</div>
+                        <h4>Urban Jazz</h4>
+                        <p>Jazz Band</p>
+                    </div>
+                    <div class="music-card">
+                        <div class="music-cover">🎵</div>
+                        <h4>Synthetic Love</h4>
+                        <p>Electronic Artist</p>
+                    </div>
+                    <div class="music-card">
+                        <div class="music-cover">🎵</div>
+                        <h4>Acoustic Soul</h4>
+                        <p>Singer Songwriter</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção de Recomendações -->
+            <div id="recommendations-section" class="music-section hidden">
+                <h2>❤️ Recomendadas Para Você</h2>
+                <div class="music-list">
+                    <div class="music-card">
+                        <div class="music-cover">🎵</div>
+                        <h4>Cosmic Journey</h4>
+                        <p>Space Music</p>
+                    </div>
+                    <div class="music-card">
+                        <div class="music-cover">🎵</div>
+                        <h4>Sunset Lounge</h4>
+                        <p>Relaxation Sounds</p>
+                    </div>
+                    <div class="music-card">
+                        <div class="music-cover">🎵</div>
+                        <h4>Beat Drop</h4>
+                        <p>EDM Producer</p>
+                    </div>
+                    <div class="music-card">
+                        <div class="music-cover">🎵</div>
+                        <h4>Retro Vibes</h4>
+                        <p>80s Revival</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-back" id="back-to-options">← Voltar</button>
+        </main>
+    </div>
+
+    <!-- Tela de Perfil -->
+    <div id="profile-screen" class="screen">
+        <header class="header">
+            <div class="header-content">
+                <h1>SoundSantuary</h1>
+                <nav class="nav-buttons">
+                    <button class="nav-btn" id="hub-btn-profile">Hub</button>
+                    <button class="nav-btn" id="profile-btn-profile">Perfil</button>
+                    <button class="nav-btn logout" id="logout-btn-profile">Sair</button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="profile-content">
+            <div class="profile-container">
+                <h2>Meu Perfil</h2>
+
+                <div class="profile-section">
+                    <h3>Informações Pessoais</h3>
+                    <div class="form-group">
+                        <label>Nome de usuário:</label>
+                        <input type="text" id="profile-username" placeholder="Seu nome de usuário" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label>Idade:</label>
+                        <input type="number" id="profile-age" placeholder="Sua idade" min="1" max="120">
+                    </div>
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" id="profile-email" placeholder="Seu email">
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h3>Customizações do Perfil</h3>
+                    <div class="form-group">
+                        <label>Cor Principal:</label>
+                        <div class="color-picker">
+                            <input type="color" id="primary-color" value="#4418A5">
+                            <span id="color-value">#4418A5</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Cor Secundária:</label>
+                        <div class="color-picker">
+                            <input type="color" id="secondary-color" value="#230D79">
+                            <span id="secondary-color-value">#230D79</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Bio/Descrição:</label>
+                        <textarea id="profile-bio" placeholder="Escreva algo sobre você..." maxlength="150"></textarea>
+                        <span id="bio-counter">0/150</span>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-primary" id="save-profile">Salvar Alterações</button>
+                    <button class="btn-secondary" id="cancel-profile">Cancelar</button>
+                </div>
+
+                <div id="save-feedback" class="feedback-message"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
